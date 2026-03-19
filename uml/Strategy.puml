@@ -1,0 +1,46 @@
+@startuml
+
+interface ShootStrategy {
+    + shootOption(aircraft: AbstractAircraft): List<BaseBullet>
+}
+
+class DirectShoot {
+    + shootOption(aircraft: AbstractAircraft): List<BaseBullet>
+}
+
+class ScatterShoot {
+    + shootOption(aircraft: AbstractAircraft): List<BaseBullet>
+}
+
+class CircleShoot {
+    + shootOption(aircraft: AbstractAircraft): List<BaseBullet>
+}
+
+class NoneShoot {
+    + shootOption(aircraft: AbstractAircraft): List<BaseBullet>
+}
+
+abstract class AbstractAircraft
+{
+	# maxHp:int
+    # hp:int
+    - strategy:ShootStrategy
+    - score:int
+    + AbstractAircraft(int locationX, int locationY, int speedX, int speedY, int hp, ShootStrategy strategy, int score)
+    + decreaseHp(int decrease):void
+    + getHp():int
+    + getMaxHp():int
+    + setShootStrategy(ShootStrategy strategy):void
+    + shoot():List<BaseBullet>
+    + getScore():int
+    + {abstract}update():void
+ }
+
+
+ShootStrategy <|.. DirectShoot
+ShootStrategy <|.. ScatterShoot
+ShootStrategy <|.. CircleShoot
+ShootStrategy <|.. NoneShoot
+
+AbstractAircraft o--> ShootStrategy
+@enduml

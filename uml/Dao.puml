@@ -1,0 +1,40 @@
+@startuml
+
+interface RecordDao {
+    + addRecord(Record record): void
+    + getAllRecords(): List<Record>
+    + deleteRecord(Record record): void
+}
+
+class RecordDaoImpl {
+    - records: List<Record>
+    - {static} MAX_RECORDS: int = 50
+    - difficulty: String
+    - filePath: String
+
+    + RecordDaoImpl(String difficulty)
+    - loadRecords(): List<Record>
+    - saveRecords(): void
+    - sortRecord(): void
+    + addRecord(Record record): void
+    + deleteRecord(Record record): void
+    + getAllRecords(): List<Record>
+}
+
+class Record {
+    - playerName: String
+    - score: int
+    - time: Date
+
+    + Record(String playerName, int score, Date time)
+    + getPlayerName(): String
+    + getScore(): int
+    + getTime(): Date
+    + equals(Object o): boolean
+}
+
+RecordDao <|.. RecordDaoImpl
+
+RecordDaoImpl  -->  Record
+
+@enduml

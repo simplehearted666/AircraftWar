@@ -1,0 +1,146 @@
+@startuml TemplateMethodPattern
+
+' 抽象游戏类（模板）
+abstract class AbstractGame {
+    - gamePaused:boolean
+    - backGroundTop: int
+    - executorService: ScheduledExecutorService
+    - timeInterval: int
+    - heroAircraft: HeroAircraft
+    - enemyAircrafts: List<AbstractAircraft>
+    - heroBullets: List<BaseBullet>
+    - enemyBullets: List<BaseBullet>
+    - props: List<BaseProp>
+
+    - score: int
+    # time: int
+    - cycleTime: int
+    - gameOverFlag: boolean
+    - bossActivate: boolean
+    # bossSpawnCount: int
+
+    - gameFrame:JFrame
+
+    - heroShootTime:int
+    - enemyShootTime:int
+
+    + AbstractGame(boolean soundEnabled, JFrame gameFrame)
+    - setupWindowCloseHandler():void
+    - handleWindowClose():void
+
+    ' 模板方法（final）
+    + {final} action(): void
+
+    ' 抽象方法（子类必须实现）
+    # {abstract} getEnemyMaxNumber(): int
+    # {abstract} getCycleDuration(): int
+    # {abstract} getHeroShootCycle(): int
+    # {abstract} getEnemyShootCycle(): int
+    # {abstract} getEliteProbability(): double
+    # {abstract} getElitePlusProbability(): double
+    # {abstract} enableBoss(): boolean
+    # {abstract} getBossScoreThreshold(): int
+    # {abstract} getBossHpIncrement(): int
+    # {abstract} getMobHp(): int
+    # {abstract} getEliteHp(): int
+    # {abstract} getElitePlusHp(): int
+    # {abstract} getMobSpeed(): int
+    # {abstract} getEliteSpeed(): int
+    # {abstract} isDifficultyProgressive(): boolean
+    # {abstract}getDifficultyName(): String
+
+    ' 钩子方法
+    # adjustDifficulty(): void
+
+    ' 具体方法
+    # produceEnemy(): void
+    # shootAction(): void
+    # bulletsMoveAction(): void
+    # aircraftsMoveAction(): void
+    # propsMoveAction(): void
+    # propGenerate(AbstractAircraft enemyAircraft):void
+    # crashCheckAction(): void
+    # postProcessAction(): void
+    # gameOver(): void
+    + paint(Graphics g):void
+    - paintImageWithPositionRevised(Graphics g, List<? extends AbstractFlyingObject> objects):void
+    - paintScoreAndLife(Graphics g):void
+    - timeCountAndNewCycleJudge(): boolean
+}
+
+' 简单模式
+class EasyGame {
+    + EasyGame(boolean soundEnabled, JFrame gameFrame)
+    # getDifficultyName(): String
+    # getEnemyMaxNumber(): int
+    # getCycleDuration(): int
+    # getHeroShootCycle(): int
+    # getEnemyShootCycle(): int
+    # getEliteProbability(): double
+    # getElitePlusProbability(): double
+    # enableBoss(): boolean
+    # getBossScoreThreshold(): int
+    # getBossHpIncrement(): int
+    # getMobHp(): int
+    # getEliteHp(): int
+    # getElitePlusHp(): int
+    # getMobSpeed(): int
+    # getEliteSpeed(): int
+    # isDifficultyProgressive(): boolean
+}
+
+' 普通模式
+class NormalGame {
+    - difficultyLevel: int
+    + NormalGame(boolean soundEnabled, JFrame gameFrame)
+    # getDifficultyName(): String
+    # getEnemyMaxNumber(): int
+    # getCycleDuration(): int
+    # getHeroShootCycle(): int
+    # getEnemyShootCycle(): int
+    # getEliteProbability(): double
+    # getElitePlusProbability(): double
+    # enableBoss(): boolean
+    # getBossScoreThreshold(): int
+    # getBossHpIncrement(): int
+    # getMobHp(): int
+    # getEliteHp(): int
+    # getElitePlusHp(): int
+    # getMobSpeed(): int
+    # getEliteSpeed(): int
+    # isDifficultyProgressive(): boolean
+    # adjustDifficulty(): void
+    - printDifficultyParams(): void
+}
+
+' 困难模式
+class HardGame {
+    - difficultyLevel: int
+    + HardGame(boolean soundEnabled, JFrame gameFrame)
+    # getDifficultyName(): String
+    # getEnemyMaxNumber(): int
+    # getCycleDuration(): int
+    # getHeroShootCycle(): int
+    # getEnemyShootCycle(): int
+    # getEliteProbability(): double
+    # getElitePlusProbability(): double
+    # enableBoss(): boolean
+    # getBossScoreThreshold(): int
+    # getBossHpIncrement(): int
+    # getMobHp(): int
+    # getEliteHp(): int
+    # getElitePlusHp(): int
+    # getMobSpeed(): int
+    # getEliteSpeed(): int
+    # isDifficultyProgressive(): boolean
+    # adjustDifficulty(): void
+    - printDifficultyParams(): void
+}
+
+' 关系
+AbstractGame <|-- EasyGame
+AbstractGame <|-- NormalGame
+AbstractGame <|-- HardGame
+
+
+@enduml

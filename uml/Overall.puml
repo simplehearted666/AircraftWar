@@ -1,0 +1,167 @@
+@startuml
+'https://plantuml.com/class-diagram
+'抽象飞行物类
+abstract class AbstractFlyingObject
+{
+    # locationX:int
+    # locationY:int
+    # speedX:int
+    # speedY:int
+    # image:BufferedImage
+    # width:int
+    # height:int
+    # isValid:boolean
+    + AbstractFlyingObject()
+    + AbstractFlyingObject(int locationX, int locationY, int speedX, int speedY)
+    + forward():void
+    + crash(AbstractFlyingObject flyingObject):boolean
+    + getLocationX():int
+    + getLocationY():int
+    + setLocation():void
+    + getSpeedY():int
+    + getImage():BufferedImage
+    + getWidth():int
+    + getHeight():int
+    + notValid():boolean
+    + vanish():void
+}
+AbstractFlyingObject <|-- AbstractAircraft
+AbstractFlyingObject <|-- BaseProp
+AbstractFlyingObject <|-- BaseBullet
+
+'抽象飞机类
+abstract class AbstractAircraft
+{
+	# maxHp:int
+    # hp:int
+    - strategy:ShootStrategy
+    - score:int
+    + AbstractAircraft(int locationX, int locationY, int speedX, int speedY, int hp, ShootStrategy strategy, int score)
+    + decreaseHp(int decrease):void
+    + getHp():int
+    + getMaxHp():int
+    + setShootStrategy(ShootStrategy strategy):void
+    + shoot():List<BaseBullet>
+    + getScore():int
+    + {abstract}update():void
+ }
+
+'英雄机
+class HeroAircraft {
+    - {static}hero:HeroAircraft
+    - {static}locationX:int
+    - {static}locationY:int
+    - {static}speedX:int
+    - {static}speedY:int
+    - {static}hp:int
+    - HeroAircraft(int locationX, int locationY, int speedX, int speedY, int hp)
+    + forward():void
+    + {static}getHero():HeroAircraft
+    + update():void
+}
+
+HeroAircraft --> HeroAircraft
+AbstractAircraft <|-- HeroAircraft
+
+'敌机
+class MobEnemy {
+    # MobEnemy(int locationX, int locationY, int speedX, int speedY, int hp, int score)
+    + forward():void
+    + update():void
+}
+AbstractAircraft <|-- MobEnemy
+
+class EliteEnemy {
+    # EliteEnemy(int locationX, int locationY, int speedX, int speedY, int hp, int score)
+    + forward():void
+    + update():void
+}
+AbstractAircraft <|-- EliteEnemy
+
+class ElitePlusEnemy {
+    # EliteEnemy(int locationX, int locationY, int speedX, int speedY, int hp, int score)
+    + forward():void
+    + update():void
+}
+AbstractAircraft <|-- ElitePlusEnemy
+
+class BossEnemy {
+    # EliteEnemy(int locationX, int locationY, int speedX, int speedY, int hp, int score)
+    + forward():void
+    + update():void
+}
+AbstractAircraft <|-- BossEnemy
+
+
+'道具
+abstract class BaseProp
+{
+    # BaseProp(int locationX, int locationY, int speedX, int speedY)
+    + forward():void
+    + {abstract} activate(HeroAircraft hero):void
+    + setEnemies(List<AbstractAircraft> enemies):void
+    + addEnemy(AbstractAircraft enemy):void
+    + removeEnemy(AbstractAircraft enemy):void
+}
+
+class BloodProp {
+    - recover:int
+    # BloodProp(int locationX, int locationY, int speedX, int speedY, int recover)
+    + activate(HeroAircraft hero):void
+    + getRecover():int
+}
+
+class BombProp {
+    - enemies:List<AbstractAircraft>
+    # BombProp(int locationX, int locationY, int speedX, int speedY)
+    + setEnemies(List<AbstractAircraft> enemies):void
+    + addEnemy(AbstractAircraft enemy):void
+    + removeEnemy(AbstractAircraft enemy):void
+    + activate(HeroAircraft hero):void
+}
+
+class FireProp {
+    - {static} DURATION:int
+    - hero:HeroAircraft
+    - effectThread:Thread
+    # FireProp(int locationX, int locationY, int speedX, int speedY)
+    + activate(HeroAircraft hero):void
+    + run():void
+}
+
+class SuperFireProp {
+    - {static} DURATION:int
+    - hero:HeroAircraft
+    - effectThread:Thread
+    # SuperFireProp(int locationX, int locationY, int speedX, int speedY)
+    + activate(HeroAircraft hero):void
+    + run():void
+}
+
+BaseProp <|-- BloodProp
+BaseProp <|-- BombProp
+BaseProp <|-- FireProp
+BaseProp <|-- SuperFireProp
+
+
+'子弹
+abstract class BaseBullet
+{
+    - power:int
+    + BaseBullet(int locationX, int locationY, int speedX, int speedY, int power)
+    + forward():void
+    + getPower():int
+}
+
+class EnemyBullet
+{
+    + EnemyBullet(int locationX, int locationY, int speedX, int speedY, int power)
+}
+BaseBullet <|-- EnemyBullet
+
+class HeroBullet
+{
+    + HeroBullet(int locationX, int locationY, int speedX, int speedY, int power)
+}
+BaseBullet <|-- HeroBullet
+@enduml
